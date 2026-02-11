@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ShopNow | E-Commerce</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+  scroll-behavior:smooth;
+}
+
+:root{
+  --bg:#160b3d;
+  --card:rgba(255,255,255,0.1);
+  --text:#fff;
+  --accent:#ffb703;
+}
+
+.light{
+  --bg:#f5f5f5;
+  --card:#ffffff;
+  --text:#000;
+}
+
+body{
+  background:linear-gradient(180deg,#2c1b6e,var(--bg));
+  color:var(--text);
+  transition:0.4s;
+}
+
+/* NAVBAR */
+nav{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:20px 60px;
+  position:sticky;
+  top:0;
+  background:rgba(0,0,0,0.3);
+  backdrop-filter:blur(10px);
+  z-index:100;
+}
+
+nav h3{ color:var(--accent); }
+
+nav ul{
+  display:flex;
+  list-style:none;
+  gap:20px;
+}
+
+nav a{
+  color:var(--text);
+  text-decoration:none;
+  font-size:14px;
+}
+
+nav a:hover{ color:var(--accent); }
+
+.toggle{
+  background:var(--accent);
+  padding:6px 14px;
+  border-radius:20px;
+  color:#000;
+  cursor:pointer;
+  font-size:13px;
+}
+
+/* HERO */
+.hero{
+  min-height:80vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+}
+
+.hero-box{
+  background:var(--card);
+  padding:60px;
+  border-radius:25px;
+  animation:fade 1s ease;
+}
+
+@keyframes fade{
+  from{opacity:0; transform:translateY(30px);}
+  to{opacity:1;}
+}
+
+.hero-box h1{ font-size:42px; }
+.hero-box span{ color:var(--accent); }
+.hero-box p{ margin:15px 0 25px; }
+
+button{
+  padding:12px 30px;
+  border:none;
+  border-radius:25px;
+  background:var(--accent);
+  font-weight:600;
+  cursor:pointer;
+}
+
+/* SECTIONS */
+.section{
+  padding:60px;
+}
+
+.section h2{
+  text-align:center;
+  margin-bottom:40px;
+}
+
+/* CARDS */
+.cards{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:30px;
+}
+
+.card{
+  background:var(--card);
+  padding:18px;
+  border-radius:18px;
+  text-align:center;
+  transition:0.3s;
+}
+
+.card:hover{
+  transform:translateY(-10px);
+}
+
+.card img{
+  width:100%;
+  height:180px;
+  object-fit:cover;
+  border-radius:12px;
+}
+
+.card h3{ margin:12px 0 5px; }
+
+/* CART */
+.cart{
+  position:fixed;
+  top:90px;
+  right:20px;
+  background:var(--card);
+  padding:20px;
+  border-radius:15px;
+  width:280px;
+}
+
+/* CONTACT */
+.contact-box{
+  max-width:600px;
+  margin:auto;
+  background:var(--card);
+  padding:40px;
+  border-radius:20px;
+  text-align:center;
+}
+
+.contact-box form{
+  display:flex;
+  flex-direction:column;
+  gap:15px;
+  margin-top:20px;
+}
+
+.contact-box input,
+.contact-box textarea{
+  padding:12px;
+  border-radius:10px;
+  border:none;
+}
+
+/* LOGIN MODAL */
+.modal{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.6);
+  justify-content:center;
+  align-items:center;
+  z-index:200;
+}
+
+.modal-box{
+  background:var(--card);
+  padding:40px;
+  border-radius:20px;
+  width:320px;
+  text-align:center;
+}
+
+.modal-box input{
+  width:100%;
+  margin:10px 0;
+  padding:10px;
+  border-radius:10px;
+  border:none;
+}
+
+/* WHATSAPP */
+.whatsapp-btn{
+  position:fixed;
+  left:20px;
+  bottom:20px;
+  background:#25D366;
+  color:#fff;
+  padding:14px 20px;
+  border-radius:35px;
+  text-decoration:none;
+}
+
+/* CHATBOT */
+.chat-btn{
+  position:fixed;
+  right:20px;
+  bottom:20px;
+  background:var(--accent);
+  color:#000;
+  padding:14px 22px;
+  border-radius:35px;
+  cursor:pointer;
+}
+
+.chatbot{
+  display:none;
+  position:fixed;
+  right:20px;
+  bottom:80px;
+  width:300px;
+  background:var(--card);
+  border-radius:15px;
+  overflow:hidden;
+}
+
+.chatbot-header{
+  background:var(--accent);
+  color:#000;
+  padding:10px;
+  text-align:center;
+  font-weight:600;
+}
+
+.chatbot-messages{
+  height:220px;
+  padding:10px;
+  overflow-y:auto;
+  font-size:13px;
+}
+
+.chatbot-input{
+  display:flex;
+}
+
+.chatbot-input input{
+  flex:1;
+  padding:10px;
+  border:none;
+}
+
+.chatbot-input button{
+  border-radius:0;
+}
+
+/* FOOTER */
+footer{
+  text-align:center;
+  padding:25px;
+  opacity:0.7;
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAV -->
+<nav>
+  <h3>ShopNow</h3>
+  <ul>
+    <li><a href="#home">Home</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="toggle" onclick="toggleMode()">🌙 Mode</div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-box">
+    <h1>Order Your <span>Favorite Products</span></h1>
+    <p>Food, Shoes, Laptops & Phones delivered fast.</p>
+    <button onclick="openCheckout()">Checkout</button>
+  </div>
+</section>
+<!-- MENU (ALL PRODUCTS TOGETHER) -->
+<section class="section" id="menu">
+  <h2>🛍 Our Products</h2>
+
+  <!-- FOOD -->
+  <h3 style="margin-bottom:20px;">🍔 Food</h3>
+  <div class="cards">
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1550547660-d9450f859349">
+      <h3>Burger</h3>
+      <p>$100</p>
+      <button onclick="addToCart('Burger',100)">Add to Cart</button>
+    </div>
+  </div>
+
+  <br><br>
+
+  <!-- SHOES -->
+  <h3 style="margin-bottom:20px;">👟 Shoes</h3>
+  <div class="cards">
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1600185365483-26d7a4cc7519">
+      <h3>Running Shoes</h3>
+      <p>$300</p>
+      <button onclick="addToCart('Running Shoes',300)">Add to Cart</button>
+    </div>
+  </div>
+
+  <br><br>
+
+  <!-- LAPTOPS -->
+  <h3 style="margin-bottom:20px;">💻 Laptops</h3>
+  <div class="cards">
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8">
+      <h3>Laptop Pro</h3>
+      <p>$50000</p>
+      <button onclick="addToCart('Laptop Pro',50000)">Add to Cart</button>
+    </div>
+  </div>
+
+  <br><br>
+
+  <!-- PHONES -->
+  <h3 style="margin-bottom:20px;">📱 Phones</h3>
+  <div class="cards">
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9">
+      <h3>Smartphone</h3>
+      <p>$20000</p>
+      <button onclick="addToCart('Smartphone',20000)">Add to Cart</button>
+    </div>
+  </div>
+
+</section>
+
+
+ 
+
+<!-- CONTACT -->
+<section class="section" id="contact">
+<h2>📞 Contact Us</h2>
+<div class="contact-box">
+  <p>Email: support@rohinichinya.com</p>
+  <p>Phone: +91 98753 35107</p>
+  <form onsubmit="sendMessage(event)">
+    <input required placeholder="Your Name">
+    <input required type="email" placeholder="Your Email">
+    <textarea required placeholder="Your Message"></textarea>
+    <button type="submit">Send</button>
+  </form>
+</div>
+</section>
+
+<!-- CART -->
+<div class="cart">
+  <h4>🛒 Cart</h4>
+  <ul id="cartItems"></ul>
+  <p>Total: $<span id="total">0</span></p>
+</div>
+
+<!-- CHATBOT -->
+<div class="chatbot" id="chatbot">
+  <div class="chatbot-header">🤖 ShopNow Chat</div>
+  <div class="chatbot-messages" id="chatMessages">
+    <p><strong>Bot:</strong> Hi! You can chat with us or leave a review 😊</p>
+  </div>
+  <div class="chatbot-input">
+    <input id="chatInput" placeholder="Type message or review...">
+    <button onclick="sendChat()">Send</button>
+  </div>
+</div>
+
+<a href="https://rohinichinya/919876543210" target="_blank" class="whatsapp-btn">💬 WhatsApp</a>
+<div class="chat-btn" onclick="toggleChat()">💬 Chat</div>
+
+<footer>© 2026 ShopNow | Designed by Rohini Chinya</footer>
+
+<script>
+let total = 0;
+
+function addToCart(item, price){
+  const li = document.createElement("li");
+  li.textContent = `${item} - $${price}`;
+  cartItems.appendChild(li);
+  total += price;
+  document.getElementById("total").textContent = total;
+}
+
+function toggleMode(){
+  document.body.classList.toggle("light");
+}
+
+function openCheckout(){
+  total === 0 ? alert("Cart is empty!") : alert("Checkout successful!");
+}
+
+function sendMessage(e){
+  e.preventDefault();
+  alert("Message sent successfully!");
+  e.target.reset();
+}
+
+function openLogin(){
+  document.getElementById("loginModal").style.display="flex";
+}
+
+function closeLogin(){
+  document.getElementById("loginModal").style.display="none";
+}
+
+function login(){
+  alert("Login successful!");
+  closeLogin();
+}
+
+/* CHATBOT */
+function toggleChat(){
+  const bot = document.getElementById("chatbot");
+  bot.style.display = bot.style.display === "block" ? "none" : "block";
+}
+
+function sendChat(){
+  const input = document.getElementById("chatInput");
+  if(input.value.trim() === "") return;
+
+  const messages = document.getElementById("chatMessages");
+  messages.innerHTML += `<p><strong>You:</strong> ${input.value}</p>`;
+  messages.innerHTML += `<p><strong>Bot:</strong> Thanks for your message/review! ⭐</p>`;
+  messages.scrollTop = messages.scrollHeight;
+  input.value = "";
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Temperature Converter</title>
+
+<style>
+body {
+    font-family: "Segoe UI", sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background: linear-gradient(135deg, #74ebd5, #9face6);
+    margin: 0;
+}
+
+.box {
+    background: white;
+    padding: 25px;
+    width: 340px;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+input[type="text"] {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0 15px;
+    font-size: 16px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+
+input[type="text"]:focus {
+    outline: none;
+    border-color: #007BFF;
+}
+
+.section {
+    margin-bottom: 12px;
+}
+
+.section strong {
+    display: block;
+    margin-bottom: 5px;
+}
+
+label {
+    margin-right: 10px;
+    cursor: pointer;
+}
+
+.result {
+    margin-top: 15px;
+    padding: 12px;
+    font-weight: bold;
+    font-size: 18px;
+    text-align: center;
+    border-radius: 8px;
+    background: #f1f1f1;
+    min-height: 24px;
+    transition: all 0.3s ease;
+}
+</style>
+</head>
+
+<body>
+<div class="box">
+    <h2>Temperature Converter</h2>
+
+    <input type="text" id="temp" placeholder="Enter Temperature">
+
+    <div class="section">
+        <strong>From</strong>
+        <label><input type="radio" name="from" value="C"> Celsius</label>
+        <label><input type="radio" name="from" value="F"> Fahrenheit</label>
+        <label><input type="radio" name="from" value="K"> Kelvin</label>
+    </div>
+
+    <div class="section">
+        <strong>To</strong>
+        <label><input type="radio" name="to" value="C"> Celsius</label>
+        <label><input type="radio" name="to" value="F"> Fahrenheit</label>
+        <label><input type="radio" name="to" value="K"> Kelvin</label>
+    </div>
+
+    <div class="result" id="result">Result will appear here</div>
+</div>
+
+<script>
+const tempInput = document.getElementById("temp");
+const radios = document.querySelectorAll('input[type="radio"]');
+
+tempInput.addEventListener("input", convert);
+radios.forEach(radio => radio.addEventListener("change", convert));
+
+function convert() {
+    let temp = tempInput.value;
+    let result = document.getElementById("result");
+
+    if (temp === "" || isNaN(temp)) {
+        result.innerHTML = "Enter a valid number";
+        result.style.color = "red";
+        return;
+    }
+
+    let from = document.querySelector('input[name="from"]:checked');
+    let to = document.querySelector('input[name="to"]:checked');
+
+    if (!from || !to) {
+        result.innerHTML = "Select both units";
+        result.style.color = "red";
+        return;
+    }
+
+    temp = parseFloat(temp);
+    from = from.value;
+    to = to.value;
+
+    let converted;
+
+    if (from === to) converted = temp;
+    else if (from === "C" && to === "F") converted = temp * 9/5 + 32;
+    else if (from === "C" && to === "K") converted = temp + 273.15;
+    else if (from === "F" && to === "C") converted = (temp - 32) * 5/9;
+    else if (from === "F" && to === "K") converted = (temp - 32) * 5/9 + 273.15;
+    else if (from === "K" && to === "C") converted = temp - 273.15;
+    else if (from === "K" && to === "F") converted = (temp - 273.15) * 9/5 + 32;
+
+    result.innerHTML = `Result: ${converted.toFixed(2)} °${to}`;
+    result.style.color = "green";
+}
+</script>
+</body>
+</html>
